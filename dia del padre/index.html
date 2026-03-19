@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>👨 Para Papá, con todo mi amor</title>
+  <style>
+    :root{
+      --bg:#1a0f2e;
+      --panel:#2d1b4e;
+      --text:#f5e6d3;
+      --accent:#ff9a56;
+      --accent2:#e8a87c;
+      --ok:#ffa366;
+      --muted:#ffe0cc;
+    }
+    html,body{height:100%;margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;color:var(--text);background:linear-gradient(160deg,#1a0f2e,#2d1b4e 40%,#1a0f2e 95%);} 
+    .wrap{min-height:100%;display:grid;place-items:center;padding:24px;}
+    .card{width:min(720px,95vw);background:linear-gradient(180deg,#2d1b4e,#3d2560 60%,#2d1b4e);border:2px solid #ff9a56;border-radius:24px;padding:40px 28px;position:relative;box-shadow:0 15px 40px #ff9a5633, inset 0 0 0 1px #ff9a5622;backdrop-filter:blur(6px);}
+    .photo-frame{width:180px;height:180px;margin:0 auto 25px;border-radius:50%;overflow:hidden;border:4px solid #ff9a56;box-shadow:0 8px 25px #ff9a5644;object-fit:cover;}
+    .photo-frame img{width:100%;height:100%;object-fit:cover;}
+    h1{font-size:clamp(28px,3vw,42px);margin-bottom:15px;text-align:center;color:#ff9a56;}
+    p{line-height:1.7;}
+    button{appearance:none;border:0;cursor:pointer;text-decoration:none;color:#1a0f2e;font-weight:700;padding:12px 20px;border-radius:14px;font-size:16px;background:linear-gradient(180deg,#ff9a56,#ff8c3a);box-shadow:0 8px 20px #ff9a5644,inset 0 -2px 0 #d97a28;transition:transform .08s ease;}
+    button:hover{transform:translateY(-2px);box-shadow:0 10px 25px #ff9a5655;}
+    @keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+    footer{text-align:center;margin-top:20px;font-size:13px;color:#ffe0cc;}
+    .highlight{color:#ff9a56;font-weight:bold;}
+    .subtitle{color:#ffa366;font-size:0.95em;margin-top:-8px;margin-bottom:15px;}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="card">
+      <div class="photo-frame">
+        <img src="papa.png" alt="Papá" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22180%22 height=%22180%22%3E%3Ccircle cx=%2290%22 cy=%2290%22 r=%2290%22 fill=%22%23ff9a5633%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 font-size=%2240%22 fill=%22%23ff9a56%22%3E👨%3C/text%3E%3C/svg%3E'">
+      </div>
+      <h1>¡Felicidades Papá!</h1>
+      <p class="subtitle" style="text-align:center;">Que Dios te bendiga siempre</p>
+      <p>
+        Quiero expresarte toda mi gratitud por ser el pilar de nuestras vidas. 💛<br><br>
+        Gracias por tu <span class="highlight">apoyo incondicional y tus sabios consejos</span>. Gracias por acompañarme<br><br>
+        Hoy quiero recordarte algo muy importante: <span class="highlight">no te apartes de Dios</span>. Búscalo cada día con el corazón sincero, porque en Él encontrarás la fortaleza, la sabiduría y la paz que tu alma necesita. 💪<br><br>
+        Busca a Dios y Él te guiará para cumplir tus <span class="highlight">objetivos</span>. Con fe y perseverancia, no hay nada que no puedas lograr. 🎯<br><br>
+        Que cada día sea una aventura llena de bendiciones, que tu camino esté iluminado por la fe.<br><br>
+        <strong>Te quiero mucho papá.</strong><br>
+        <em>Con todo mi amor y admiración</em>
+      </p>
+      <div style="text-align:center;margin-top:25px;">
+        <button onclick="confettiBurst()">🌟 Haz clic para tu lluvia de bendiciones 🌟</button>
+      </div>
+      <footer>#FelizDiaDelPadre #De Joaquin</footer>
+    </section>
+  </div>
+  <canvas id="confetti" style="position:fixed;inset:0;pointer-events:none;"></canvas>
+  <script>
+    const canvas=document.getElementById('confetti');const ctx=canvas.getContext('2d');let W,H,pieces=[];function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight;}addEventListener('resize',resize);resize();
+    function spawn(n=160){for(let i=0;i<n;i++){pieces.push({x:Math.random()*W,y:-20-Math.random()*H*0.3,r:4+Math.random()*6,a:Math.random()*Math.PI*2,v:1+Math.random()*3,s:Math.random()*0.04+0.01,hue:40+Math.random()*20});}}
+    function draw(){ctx.clearRect(0,0,W,H);for(const p of pieces){p.y+=p.v;p.x+=Math.sin(p.a)*0.8;p.a+=p.s;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.fillStyle=`hsl(${p.hue} 90% 60%)`;ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r);ctx.restore();}pieces=pieces.filter(p=>p.y<H+30);if(pieces.length)requestAnimationFrame(draw);}
+    function confettiBurst(){spawn();draw();}
+  </script>
+</body>
+</html>
